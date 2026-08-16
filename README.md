@@ -76,8 +76,8 @@ Strict separation of concerns: routes stay thin, controllers orchestrate, servic
 ## 🚀 Getting Started
 
 ```bash
-git clone <!-- EDIT: your repo URL -->
-cd <!-- EDIT: repo folder -->
+git clone https://github.com/abhinav0singh/BankingTransactionSystem.git
+cd BankingTransactionSystem
 npm install
 ```
 
