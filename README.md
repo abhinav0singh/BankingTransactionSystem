@@ -2,6 +2,21 @@
 
 A backend for banking-grade money movement, built with **Node.js, Express, and MongoDB** — designed around the two problems that make financial systems hard: **never losing money** and **never moving it twice**.
 
+**Built by Abhinav Singh · REST API · JWT · bcrypt · MongoDB sessions** · [Portfolio context ↗](https://abhinav-portfolio-drab.vercel.app/#archive)
+
+### The design in one line
+
+The ledger is the source of truth; balances are derived from history, and idempotency makes a retry safe. That separates money correctness from request timing, which is exactly where payment systems tend to fail.
+
+```mermaid
+flowchart LR
+  R[Transfer request] --> I{Idempotency key}
+  I -->|new| T[MongoDB session]
+  I -->|retry| O[Return original result]
+  T --> D[Debit + credit entries]
+  D --> B[Derived balance]
+```
+
 
 ---
 
